@@ -7,7 +7,7 @@
 - K90 HackiOS 初始化 23 步：`k90-kernel@e46ed47:xnu/files/bsd/dev/adreno8/adreno8.c:1-35`（见 NativeMetal fork `docs/k90/hardware-facts.md`）。
 - Pagani Adreno830（MIT，`IssacL04/UniXNU-Pagani-Drivers@c888efd:drivers/Adreno830/`）：
   - `A830Profile.h:6-12`：默认 `A830ProfileAnnibale`，序列/数值来自 K90 XNU 实测，13T 测量优先（上电、PLL、host rail/DDR votes、SCM init）。
-  - `A830Regs.h:3,384-385,521`：chip id `0x44050001`（gen8-0-1，待 K90 真机确认）、GMEM 12 MiB @ `0x04000000`、GMU chip id `0x08000100`。
+  - `A830Regs.h:3,384-385,521`：chip id `0x44050001`（gen8-0-1，**2026-12-30 K90 真机 DT `qcom,chipid` 已确认**）、GMEM 12 MiB @ `0x04000000`、GMU chip id `0x08000100`（未读回）。真机 DT 另给：UBWC 5、min-access-length 32、reg 7 段、IRQ SPI 300/80、时钟 `gcc_gpu_memnoc_gfx/gpu_cc_ahb/apb_pclk`（详见 NativeMetal fork `docs/k90/device-verify-2026-12-30.md`）。
   - `A830HwInit.h`：由 KGSL/Linux/Mesa 寄存器表生成（文件头含来源 SHA-256 与差异说明）。
 
 ## 待做
